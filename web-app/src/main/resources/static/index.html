@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社内ITステータス</title>
+    <link rel="stylesheet" href="css/status.css">
+    <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer src="js/send.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <span class="brand"><span class="brand-icon" aria-hidden="true">↯</span> IT STATUS</span>
+        <span class="environment">デモ環境</span>
+    </header>
+    <h1>社内ITステータス</h1>
+    <p class="intro">VPN・会議室予約・経費精算の稼働状況を確認できます。</p>
+    <div class="dashboard">
+        <section class="panel" aria-labelledby="chatHeading">
+            <h2 id="chatHeading">アシスタント</h2>
+            <form id="questionForm">
+                <label for="inputField">質問</label>
+                <div class="input-row">
+                    <input type="text" id="inputField" name="question" maxlength="500" required
+                           placeholder="VPNの稼働状況は？">
+                    <button type="submit" id="ajaxButton">送信</button>
+                </div>
+            </form>
+            <div class="examples" aria-label="質問例">
+                <button type="button" data-question="VPNがつながらない。いま障害が起きてる？">VPN</button>
+                <button type="button" data-question="会議室予約は利用できますか？">会議室予約</button>
+                <button type="button" data-question="経費精算はいつ使えますか？">経費精算</button>
+            </div>
+            <div class="answer" aria-live="polite">
+                <h3>AIの回答</h3>
+                <p id="outputField">質問を送信すると、ここに回答が表示されます。</p>
+            </div>
+        </section>
+        <section class="panel" aria-labelledby="mcpHeading">
+            <h2 id="mcpHeading">MCPツールの実行結果</h2>
+            <div id="toolOutput" aria-live="polite">
+                <p class="muted">ツールを呼び出すと、入力と戻り値が表示されます。</p>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

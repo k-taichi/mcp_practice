@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: web-app
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            service-status:
+              url: http://127.0.0.1:8081
+
+server:
+  address: 127.0.0.1
+  port: 8080
+
+logging:
+  file:
+    name: log/web-app.log

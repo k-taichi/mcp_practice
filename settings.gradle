@@ -1,0 +1,2 @@
+rootProject.name = 'mcp_practice'
+include 'common', 'mcp-server', 'web-app'
